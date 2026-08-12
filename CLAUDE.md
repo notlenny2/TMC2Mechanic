@@ -89,3 +89,8 @@ App/
 - AI escalation needs an Anthropic API key pasted into GUI Settings once per drive.
 - Ideas parked by TJ: fleet/central report sync (declined for now), suggested
   fix scripts (v2 maybe), personality (declined, keep plain).
+
+## Secrets policy
+NEVER put API keys in this file or anywhere else in the repo - it is PUBLIC on
+GitHub. The Anthropic key lives only in `App/Settings.json` (gitignored,
+obfuscated via Protect-MechSecret) on TJ's Mac and inside the Datto zip.
