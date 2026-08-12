@@ -77,9 +77,12 @@ if ($areaKeys.Count -eq 0) {
 }
 
 try {
+    # Status lines must use Write-Host: Write-Output inside the callback would
+    # leak into Invoke-Investigation's return value and corrupt $inv.
     $inv = Invoke-Investigation -Complaint $Complaint -AreaKeys $areaKeys -LookbackDays $Lookback `
-        -OnStatus { param($m) Write-Output ("  ... " + $m) } `
+        -OnStatus { param($m) Write-Host ("  ... " + $m) } `
         -OnProgress { param($p) }
+    $inv = @($inv) | Select-Object -Last 1
 
     Write-Output ''
     Write-Output ('VERDICT: ' + $inv.Verdict)

@@ -333,6 +333,8 @@ $RunButton.Add_Click({
         $inv = Invoke-Investigation -Complaint $complaint -AreaKeys $selected -LookbackDays (Get-SelectedLookback) `
             -OnStatus { param($m) Update-UI $m } `
             -OnProgress { param($p) $Progress.Value = $p; $Window.Dispatcher.Invoke([action]{}, [Windows.Threading.DispatcherPriority]::Background) }
+        # Guard against callback output polluting the return value
+        $inv = @($inv) | Select-Object -Last 1
         $script:LastInvestigation = $inv
         Update-FindingsView -Investigation $inv
         $VerdictText.Text = $inv.Verdict
