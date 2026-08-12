@@ -1,0 +1,6 @@
+{
+  "AnthropicApiKeyObfuscated": "",
+  "Model": "claude-opus-5",
+  "DefaultLookbackDays": 7,
+  "MaxAiTokens": 8000
+}

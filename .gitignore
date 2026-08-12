@@ -1,0 +1,6 @@
+# Never commit a real settings file (it can hold the disguised API key)
+App/Settings.json
+
+# Build artifacts and OS noise
+Deploy/TMC2Mechanic.zip
+.DS_Store
