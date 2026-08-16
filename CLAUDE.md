@@ -82,13 +82,29 @@ App/
 - Deploy = copy the folder to a flash drive, or zip + push via Datto and call
   `App\MechanicCli.ps1`.
 
-## Status / TODO (as of 2026-08-10)
-- v1 fully written, parse-checked on pwsh 7. **UNTESTED on real Windows.**
-- Next: TJ runs `TMC2Mechanic.bat` on a Win11 machine; expect first-run bugs in
-  WPF binding and event-log queries on machines where optional logs are absent.
-- AI escalation needs an Anthropic API key pasted into GUI Settings once per drive.
-- Ideas parked by TJ: fleet/central report sync (declined for now), suggested
-  fix scripts (v2 maybe), personality (declined, keep plain).
+## Status / TODO (as of 2026-08-16)
+- **DEPLOYED and working via Datto RMM.** Component "TMC2 Mechanic" in TJ's
+  Datto: paste `Deploy/TMC2Mechanic-DattoComponent.ps1` as the script, attach
+  `TMC2Mechanic.zip` (built locally: `zip -r Deploy/TMC2Mechanic.zip App
+  TMC2Mechanic.bat README.txt`), six variables (Complaint, Areas, Lookback=7,
+  Everything, AllowAI, ApiKey; all String/Boolean, Datto has no Password type).
+  Updating the tool in the field = rebuild zip, re-upload the attachment.
+- Real runs on IBMS-SVR01 succeeded and caught a genuine issue (9x Kernel-Power
+  41 + WHEA in 30 days; power/hardware suspect).
+- Fixed since v1: 'kb'-in-'quickbooks' routing bug (leading word boundaries);
+  verdict now ranks repeat offenders first (Get-ProblemWeight); ~50-rule
+  "Try this" fix-suggestion table (Engine.ps1 MechFixRules, advice only);
+  CLI -AllowAI crash (callback Write-Output polluted the return value; engine
+  callbacks must NEVER Write-Output, use Write-Host).
+- AI key: lives ONLY in gitignored `App/Settings.json` (obfuscated) and inside
+  the Datto zip; with it baked in, techs leave the ApiKey variable empty.
+- Public repo: https://github.com/notlenny2/TMC2Mechanic (coworker contributes
+  fixes; see README.md for the contribution map). Repo is PUBLIC: no secrets,
+  ever; gitleaks pre-commit hook is active.
+- Open items: GUI (`TMC2Mechanic.bat`) still untested on a real Windows box;
+  awaiting first `-AllowAI` end-to-end output after the crash fix.
+- Ideas parked by TJ: fleet/central report sync (declined for now), automated
+  fix execution (never; suggestions only), personality (declined, keep plain).
 
 ## Secrets policy
 NEVER put API keys in this file or anywhere else in the repo - it is PUBLIC on
